@@ -26,9 +26,3 @@ int dolacz_kolejke(key_t klucz) {
     return msgid;
 
 }
-
-/*int dodaj_do_kolejki(int msgid, const KomunikatT* Komunikat, std::size_t rozmiar) {
-
-    int cos = msgsnd(msgid, Komunikat*)
-}
-    */
