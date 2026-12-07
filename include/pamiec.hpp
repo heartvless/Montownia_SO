@@ -12,10 +12,10 @@ struct Magazyn {
 };
 
 //tworzy pamiec, przyjmuje: key_t (jako klucz z ftok()), size_t (jako rozmiar z sizeof()) | zwraca: shmid int
-int utworz_pamiec(key_t, std::size_t size = sizeof(Magazyn));
+int utworz_pamiec(key_t, std::size_t rozmiar = sizeof(Magazyn));
 
 //dolacza pamiec, przyjmuje: key_t (jako klucz z ftok()), size_t (jako rozmiar z sizeof()) | zwraca: shmid int
-int dolacz_pamiec(key_t, std::size_t size = sizeof(Magazyn));
+int dolacz_pamiec(key_t, std::size_t rozmiar = sizeof(Magazyn));
 
 //podpina pamiec pod wskaznik, przyjmuje: int (jako shmid - shared memory id z funkcji shmget()) | zwraca: wskaźnik Magazyn*
 Magazyn* podepnij_pamiec(int);

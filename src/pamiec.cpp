@@ -2,25 +2,25 @@
 #include <cstdio>
 #include "pamiec.hpp"
 
-int utworz_pamiec(key_t key, std::size_t size) {
+int utworz_pamiec(key_t klucz, std::size_t rozmiar) {
 
-    int shmid = shmget(key, size, IPC_CREAT | IPC_EXCL | 0600);
+    int shmid = shmget(klucz, rozmiar, IPC_CREAT | IPC_EXCL | 0600);
 
     if (shmid == -1) {
-        perror("Blad shmget (TWORZENIE)");
-        exit(EXIT_FAILURE);
+        std::perror("Blad shmget (TWORZENIE)");
+        std::exit(EXIT_FAILURE);
     }
 
     return shmid;
 }
 
-int dolacz_pamiec(key_t key, std::size_t size) {
+int dolacz_pamiec(key_t klucz, std::size_t rozmiar) {
 
-    int shmid = shmget(key, size, 0600);
+    int shmid = shmget(klucz, rozmiar, 0600);
 
     if(shmid == -1) {
-        perror("Blad shmget (DOLACZANIE)");
-        exit(EXIT_FAILURE);
+        std::perror("Blad shmget (DOLACZANIE)");
+        std::exit(EXIT_FAILURE);
     }
 
     return shmid;
@@ -28,25 +28,25 @@ int dolacz_pamiec(key_t key, std::size_t size) {
 
 Magazyn* podepnij_pamiec(int shmid) {
 
-    void* addr = shmat(shmid, NULL, 0);
+    void* adres = shmat(shmid, NULL, 0);
 
-    if(addr == (void*)-1) {
-        perror("Blad shmat");
-        exit(EXIT_FAILURE);
+    if(adres == (void*)-1) {
+        std::perror("Blad shmat");
+        std::exit(EXIT_FAILURE);
     }
 
-    return static_cast<Magazyn*>(addr);
+    return static_cast<Magazyn*>(adres);
 }
 
-void odlacz_i_usun_pamiec(Magazyn* ptr_mag, int shmid, bool should_delete) {
+void odlacz_i_usun_pamiec(Magazyn* wsk_mag, int shmid, bool czy_usunac) {
 
-    if(shmdt(ptr_mag) == -1) {
-        perror("Blad shmdt");
+    if(shmdt(wsk_mag) == -1) {
+        std::perror("Blad shmdt");
     }
 
-    if(should_delete) {
+    if(czy_usunac) {
         if(shmctl(shmid, IPC_RMID, NULL) == -1) {
-            perror("Blad shmctl (IPC_RMID)");
+            std::perror("Blad shmctl (IPC_RMID)");
         }
     }
 }
