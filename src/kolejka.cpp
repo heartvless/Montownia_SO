@@ -44,7 +44,7 @@ int dodaj_do_kolejki(int msqid, const KomunikatT* komunikat, std::size_t rozmiar
     return 0;
 }
 
-int pobierz_z_kolejki(int msqid, KomunikatT* komunikat, long msgtyp, std::size_t rozmiar) {
+int pobierz_z_kolejki(int msqid, KomunikatT* komunikat, long komunikat_typ, std::size_t rozmiar) {
 
     if(komunikat == nullptr) {
         errno = EINVAL;
@@ -52,7 +52,7 @@ int pobierz_z_kolejki(int msqid, KomunikatT* komunikat, long msgtyp, std::size_t
         std::exit(EXIT_FAILURE);
     }
 
-    if(msgrcv(msqid, komunikat, rozmiar, msgtyp, 0) == -1) {
+    if(msgrcv(msqid, komunikat, rozmiar, komunikat_typ, 0) == -1) {
         std::perror("Blad msgrcv (POBRANIE Z KOLEJKI)");
         std::exit(EXIT_FAILURE);
     }
