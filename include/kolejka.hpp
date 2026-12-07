@@ -5,9 +5,9 @@
 #include <sys/msg.h>
 
 struct KomunikatT {
-    long mtype;
-    int position;
-    int weight;
+    long komunikat_typ;
+    int pozycja;
+    int waga;
 };
 
 //Do dodania wiecej msgtyp funkcji do pobierz z kolejki lub switch w srodku 

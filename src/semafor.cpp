@@ -2,72 +2,72 @@
 #include <cstdio>
 #include "semafor.hpp"
 
-int utworz_semafory(key_t key, int sem_amount) {
+int utworz_semafory(key_t klucz, int sem_ilosc) {
 
-    int semid = semget(key, sem_amount, IPC_CREAT | IPC_EXCL | 0600);
+    int semid = semget(klucz, sem_ilosc, IPC_CREAT | IPC_EXCL | 0600);
 
     if(semid == -1) {
-        perror("Blad semget (TWORZENIE)");
-        exit(EXIT_FAILURE);
+        std::perror("Blad semget (TWORZENIE)");
+        std::exit(EXIT_FAILURE);
     }
 
     return semid;
 }
 
-int dolacz_semafory(key_t key, int sem_amount) {
+int dolacz_semafory(key_t klucz, int sem_ilosc) {
 
-    int semid = semget(key, sem_amount, 0600);
+    int semid = semget(klucz, sem_ilosc, 0600);
 
     if(semid == -1) {
-        perror("Blad semget (DOLACZANIE)");
-        exit(EXIT_FAILURE);
+        std::perror("Blad semget (DOLACZANIE)");
+        std::exit(EXIT_FAILURE);
     }
 
     return semid;
 }
 
-void ustaw_semafor(int semid, int sem_number, int sem_value) {
+void ustaw_semafor(int semid, int sem_numer, int sem_wartosc) {
 
-    if(semctl(semid, sem_number, SETVAL, sem_value) == -1) {
-        perror("Blad semctl (SETVAL)");
-        exit(EXIT_FAILURE);
+    if(semctl(semid, sem_numer, SETVAL, sem_wartosc) == -1) {
+        std::perror("Blad semctl (SETVAL)");
+        std::exit(EXIT_FAILURE);
     }
 
 }
 
-void opusc_semafor(int semid, int sem_number) {
+void opusc_semafor(int semid, int sem_numer) {
 
     struct sembuf op;
 
-    op.sem_num = sem_number;
+    op.sem_num = sem_numer;
     op.sem_op = -1;
     op.sem_flg = 0;
 
     if(semop(semid, &op, 1) == -1) {
-        perror("Blad semop (OPUSC)");
-        exit(EXIT_FAILURE);
+        std::perror("Blad semop (OPUSC)");
+        std::exit(EXIT_FAILURE);
     }
 
 }
 
-void podnies_semafor(int semid, int sem_number) {
+void podnies_semafor(int semid, int sem_numer) {
 
     struct sembuf op;
 
-    op.sem_num = sem_number;
+    op.sem_num = sem_numer;
     op.sem_op = 1;
     op.sem_flg = 0;
 
     if(semop(semid, &op, 1) == -1) {
-        perror("Blad semop (PODNIES)");
-        exit(EXIT_FAILURE);
+        std::perror("Blad semop (PODNIES)");
+        std::exit(EXIT_FAILURE);
     }
 }
 
 void usun_semafory(int semid) {
 
     if(semctl(semid, 0, IPC_RMID) == -1) {
-        perror("Blad semctl (IPC_RMID)");
+        std::perror("Blad semctl (IPC_RMID)");
     }
 
 }

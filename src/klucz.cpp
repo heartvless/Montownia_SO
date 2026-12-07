@@ -2,14 +2,14 @@
 #include <cstdio>
 #include "klucz.hpp"
 
-key_t stworz_klucz(const char *path, const char name_ch) {
+key_t stworz_klucz(const char *sciezka, const char znak) {
 
-    key_t key = ftok(path, name_ch);
+    key_t klucz = ftok(sciezka, znak);
 
-    if(key == -1) {
-        perror("Blad ftok");
-        exit(EXIT_FAILURE);
+    if(klucz == -1) {
+        std::perror("Blad ftok");
+        std::exit(EXIT_FAILURE);
     }   
 
-    return key;
+    return klucz;
 }
