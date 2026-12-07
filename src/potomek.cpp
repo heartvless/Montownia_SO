@@ -5,13 +5,13 @@
 
 int main() {
 
-    key_t key = stworz_klucz(".", 'M');
+    key_t klucz = stworz_klucz(".", 'M');
 
-    int shmid = dolacz_pamiec(key, sizeof(Magazyn));
+    int shmid = dolacz_pamiec(klucz, sizeof(Magazyn));
     Magazyn* magazyn = podepnij_pamiec(shmid);
 
-    key_t sem_key = stworz_klucz(".", 'S');
-    int semid = dolacz_semafory(sem_key, 1);
+    key_t sem_klucz = stworz_klucz(".", 'S');
+    int semid = dolacz_semafory(sem_klucz, 1);
 
     for(int i = 0; i < 100000; i++) {
         opusc_semafor(semid, 0);
