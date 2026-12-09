@@ -4,10 +4,11 @@
 #include <sys/ipc.h>
 #include <sys/msg.h>
 
+
 struct KomunikatT {
     long komunikat_typ;
-    int pozycja;
-    int waga;
+    int stanowisko_numer;
+    int masa;
 };
 
 //Do dodania wiecej msgtyp funkcji do pobierz z kolejki lub switch w srodku 
