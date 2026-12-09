@@ -4,21 +4,52 @@
 #include <sys/ipc.h>
 #include <sys/shm.h>
 
+/**
+ * @brief Struktura segmentu pamięci dzielonej reprezentująca stan magazynu
+ */
 struct Magazyn {
 
-    int liczba_czesci;
-    bool czy_gotowe;
+    int liczba_czesci; /**< Liczba części przechowywana w segmencie pamięci dzielonej */
+    bool czy_gotowe; /**< Flaga informująca o gotowości lub stanie magazynu */
 
 };
 
-//tworzy pamiec, przyjmuje: key_t (jako klucz z ftok()), size_t (jako rozmiar z sizeof()) | zwraca: shmid int
+
+
+/**
+ * @brief Tworzy nowy segment pamięci dzielonej na podstawie podanego klucza
+ * @param klucz typ: key_t | Klucz IPC wygenerowany przez ftok
+ * @param rozmiar typ: size_t | Rozmiar segmentu pamięci dzielonej - domyślnie rozmiar struktury Magazyn (w bajtach)
+ * @return shmid typ: int | Identyfikator utworzonego segmentu pamięci dzielonej
+ */
 int utworz_pamiec(key_t klucz, std::size_t rozmiar = sizeof(Magazyn));
 
-//dolacza pamiec, przyjmuje: key_t (jako klucz z ftok()), size_t (jako rozmiar z sizeof()) | zwraca: shmid int
+
+
+/**
+ * @brief Dołącza do istniejącego segmentu pamięci dzielonej o podanym kluczu
+ * @param klucz typ: key_t | Klucz IPC wygenerowany przez ftok
+ * @param rozmiar rozmiar typ: size_t | Rozmiar segmentu pamięci dzielonej - domyślnie rozmiar struktury Magazyn (w bajtach)
+ * @return shmid typ: int | Identyfikator segmentu pamięci dzielonej
+ */
 int dolacz_pamiec(key_t klucz, std::size_t rozmiar = sizeof(Magazyn));
 
-//podpina pamiec pod wskaznik, przyjmuje: int (jako shmid - shared memory id z funkcji shmget()) | zwraca: wskaźnik Magazyn*
+
+
+/**
+ * @brief Podpina segment pamięci dzielonej pod wskaźnik typu Magazyn*
+ * @param shmid typ: int | Identyfikator segmentu pamięci dzielonej z shmget
+ * @return adres typ: Magazyn* | Wskaźnik na podpięty segment pamięci dzielonej
+ */
 Magazyn* podepnij_pamiec(int shmid);
 
-//odlacza wskaznik oraz usuwa zarezerwowana wczesiej pamiec, przyjmuje: Magazyn* (jako wskaznik do miejsca w pamieci), int (jako shmid), bool (czy usunac)
+
+
+/**
+ * @brief Odłącza wskaźnik od pamięci dzielonej i opcjonalnie usuwa segment z jądra
+ * @param wsk_mag typ: Magazyn* | Wskaźnik na podpięty segment pamięci dzielonej
+ * @param shmid typ: int | Identyfikator segmentu pamięci dzielonej
+ * @param czy_usunac typ: bool | Określa, czy usunąć segment pamięci dzielonej przez IPC_RMID
+ * @return void
+ */
 void odlacz_i_usun_pamiec(Magazyn* wsk_mag, int shmid, bool czy_usunac);
