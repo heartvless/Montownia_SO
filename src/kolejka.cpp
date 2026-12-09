@@ -5,26 +5,26 @@
 
 int stworz_kolejke(key_t klucz) {
 
-    int msgid = msgget(klucz, IPC_CREAT | IPC_EXCL | 0600);
+    int msqid = msgget(klucz, IPC_CREAT | IPC_EXCL | 0600);
 
-    if(msgid == -1) {
+    if(msqid == -1) {
         std::perror("Blad msgget (TWORZENIE KOLEJKI)");
         std::exit(EXIT_FAILURE);
     }
 
-    return msgid;
+    return msqid;
 }
 
 int dolacz_kolejke(key_t klucz) {
 
-    int msgid = msgget(klucz, 0600);
+    int msqid = msgget(klucz, 0600);
 
-    if(msgid == -1) {
+    if(msqid == -1) {
         std::perror("Blad msgget (DOLACZANIE KOLEJKI)");
         std::exit(EXIT_FAILURE);
     }
 
-    return msgid;
+    return msqid;
 
 }
 
