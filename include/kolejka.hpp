@@ -36,7 +36,7 @@ int dolacz_kolejke(key_t klucz);
 /**
  * @brief Wysyła komunikat do kolejki
  * @param msqid typ: int | Identyfikator kolejki komunikatów
- * @param komunikat typ: KomunikatT* | Wskaźnik na strukturę komunikatu do wysłania
+ * @param komunikat typ: const KomunikatT* | Wskaźnik na strukturę komunikatu do wysłania
  * @param rozmiar typ: size_t | Rozmiar danych komunikatu bez rozmiaru pola komunikat_typ (w bajtach)
  * @return status typ: int | Kod wyniku wysyłania (0 - sukces, wartość ujemna - błąd lub przerwanie sygnałem)
  */

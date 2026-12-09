@@ -29,7 +29,7 @@ int utworz_pamiec(key_t klucz, std::size_t rozmiar = sizeof(Magazyn));
 /**
  * @brief Dołącza do istniejącego segmentu pamięci dzielonej o podanym kluczu
  * @param klucz typ: key_t | Klucz IPC wygenerowany przez ftok
- * @param rozmiar rozmiar typ: size_t | Rozmiar segmentu pamięci dzielonej - domyślnie rozmiar struktury Magazyn (w bajtach)
+ * @param rozmiar typ: size_t | Rozmiar segmentu pamięci dzielonej - domyślnie rozmiar struktury Magazyn (w bajtach)
  * @return shmid typ: int | Identyfikator segmentu pamięci dzielonej
  */
 int dolacz_pamiec(key_t klucz, std::size_t rozmiar = sizeof(Magazyn));

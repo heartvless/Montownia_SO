@@ -1,5 +1,4 @@
 #pragma once
-#include <cstddef>
 #include <sys/types.h>
 #include <sys/ipc.h>
 #include <sys/sem.h>
@@ -38,7 +37,7 @@ void ustaw_semafor(int semid, int sem_numer, int sem_wartosc);
 /**
  * @brief Wykonuje operację opuszczenia semafora (P), usypiając proces w razie potrzeby
  * @param semid typ: int | Identyfikator zestawu semaforów
- * @param sem_numer typ: int | Indeks semafora w zestawie
+ * @param sem_numer typ: int | Indeks semafora w zestawie (indeksowany od 0)
  * @return void
  */
 void opusc_semafor(int semid, int sem_numer);
@@ -48,7 +47,7 @@ void opusc_semafor(int semid, int sem_numer);
 /**
  * @brief Wykonuje operację podniesienia semafora (V), zwalniając zasób
  * @param semid typ: int | Identyfikator zestawu semaforów
- * @param sem_numer typ: int | Indeks semafora w zestawie
+ * @param sem_numer typ: int | Indeks semafora w zestawie (indeksowany od 0)
  * @return void
  */
 void podnies_semafor(int semid, int sem_numer);
