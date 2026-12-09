@@ -7,5 +7,5 @@ ipcs -m
 ipcs -s
 ipcs -q
 
-#ipcs -m -i shmid/semid
+#ipcs -m/-s -i shmid/semid
 #ps -p PID -o pid,ppid,cmd
