@@ -32,7 +32,7 @@ int dodaj_do_kolejki(int msqid, const KomunikatT* komunikat, std::size_t rozmiar
 
     if(komunikat == nullptr) {
         errno = EINVAL;
-        std::perror("Blad dodaj_do_kolejki(): struktura komunikat == nullptr");
+        std::perror("Blad dodaj_do_kolejki(): wskaznik komunikat == nullptr");
         std::exit(EXIT_FAILURE);
     }
 
@@ -48,7 +48,7 @@ int pobierz_z_kolejki(int msqid, KomunikatT* komunikat, long komunikat_typ, std:
 
     if(komunikat == nullptr) {
         errno = EINVAL;
-        std::perror("Blad pobierz_z_kolejki(): struktura komunikat == nullptr");
+        std::perror("Blad pobierz_z_kolejki(): wskaznik komunikat == nullptr");
         std::exit(EXIT_FAILURE);
     }
 
@@ -64,7 +64,7 @@ int usun_kolejke(int msqid) {
 
     if(msgctl(msqid, IPC_RMID, nullptr) == -1) {
         std::perror("Blad msgctl (USUWANIE KOLEJKI)");
-        std::exit(EXIT_FAILURE);
+        return -1;
     }
 
     return 0;
