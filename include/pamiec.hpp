@@ -4,16 +4,48 @@
 #include <sys/ipc.h>
 #include <sys/shm.h>
 
+const std::size_t ILOSC_TYPOW_CZESCI = 4; /**< Ilość typów cześci w magazynie (P1, P2, P3, P4) */
+const std::size_t MAX_POJEMNOSC_TASMY = 256; /**< Górny limit tablicy w pamięci dzielonej */
+
 /**
  * @brief Struktura segmentu pamięci dzielonej reprezentująca stan magazynu
  */
 struct Magazyn {
 
-    int liczba_czesci; /**< Liczba części przechowywana w segmencie pamięci dzielonej */
-    bool czy_gotowe; /**< Flaga informująca o gotowości lub stanie magazynu */
+    int czesci[ILOSC_TYPOW_CZESCI]; /**< Ilość poszczególnych typów cześci P1-P4 */
+    int pojemnosc_P; /**< Limit jednostek magazynowych */
+    int zajete_P; /**< Aktualna ilość zajętych jednostek magazynowych */
+    bool czy_koniec_magazynu; /**< Flaga zatrzymania pracy magazynu */
+    bool czy_gotowe; /**< Flaga informująca o zakończeniu inicjalizacji struktury Magazyn */
 
 };
 
+/**
+ * @brief Struktura pojedyńczego gotowego produktu znajdującego się na taśmie
+ */
+struct ProduktTasmy {
+
+        int stanowisko; /**< Numer stanowiska montażowego (1 - S1, 2 - S2) */
+        int masa; /**< Masa produktu */
+        int id_produktu; /**< Identyfikator produktu */
+
+};
+
+/**
+ * @brief Struktura segmentu pamięci dzielonej reprezentująca taśmę FIFO
+ */
+struct Tasma {
+
+    ProduktTasmy produkty[MAX_POJEMNOSC_TASMY]; /**< Tablica produktów znajdujących się na taśmie (Bufor kołowy) */
+    std::size_t indeks_wyjscia; /**< Indeks najstarszego produktu do zdjęcia przez ciężarówkę */
+    std::size_t indeks_wejscia; /**< Indeks kolejnego wolnego miejsca do odłożenia produktu */
+    int sztuki; /**< Aktualna liczba sztuk znajdujących się na taśmie */
+    int masa_aktualna; /**< Aktualna suma mas produktów na taśmie */
+    int limit_sztuk_K; /**< Maksymalna liczba sztuk na taśmie (Limit K) */
+    int limit_masy_M; /**< Maksymalna masa na taśmie (Limit M, warunek 8K > M) */
+    bool czy_koniec_montowni; /**< Flaga zatrzymania pracy montowni */
+
+};
 
 
 /**
