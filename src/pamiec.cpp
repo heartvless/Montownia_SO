@@ -1,4 +1,3 @@
-#include <cstdlib>
 #include <cstdio>
 #include <cerrno>
 #include "pamiec.hpp"
@@ -9,7 +8,8 @@ int utworz_pamiec(key_t klucz, std::size_t rozmiar) {
 
     if (shmid == -1) {
         std::perror("Blad shmget (TWORZENIE PAMIECI WSPOLDZIELONEJ)");
-        std::exit(EXIT_FAILURE);
+        
+        return -1;
     }
 
     return shmid;
@@ -21,7 +21,8 @@ int dolacz_pamiec(key_t klucz, std::size_t rozmiar) {
 
     if(shmid == -1) {
         std::perror("Blad shmget (DOLACZANIE PAMIECI WSPOLDZIELONEJ)");
-        std::exit(EXIT_FAILURE);
+        
+        return -1;
     }
 
     return shmid;
@@ -33,29 +34,38 @@ Magazyn* podepnij_pamiec(int shmid) {
 
     if(adres == (void*)-1) {
         std::perror("Blad shmat (PODPINANIE PAMIECI WSPOLDZIELONEJ)");
-        std::exit(EXIT_FAILURE);
+        
+        return nullptr;
     }
 
     return static_cast<Magazyn*>(adres);
 }
 
-void odlacz_i_usun_pamiec(Magazyn* wsk_mag, int shmid, bool czy_usunac) {
+int odlacz_pamiec(Magazyn* wsk_mag) {
 
     if(wsk_mag == nullptr) {
         errno = EINVAL;
-        std::perror("Blad odlacz_i_usun_pamiec(): wskaznik wsk_mag == nullptr");
+        std::perror("Blad odlacz_pamiec(): wskaznik wsk_mag == nullptr");
+        
+        return -1;
+    }
 
-    } else {
-
-        if(shmdt(wsk_mag) == -1) {
+    if(shmdt(wsk_mag) == -1) {
         std::perror("Blad shmdt (ODPINANIE WSKAZNIKA PAMIECI WSPOLDZIELONEJ)");
-        }
-
+        
+        return -1;
     }
 
-    if(czy_usunac) {
-        if(shmctl(shmid, IPC_RMID, nullptr) == -1) {
-            std::perror("Blad shmctl (USUWANIE PAMIECI WSPOLDZIELONEJ - IPC_RMID)");
-        }
+    return 0;
+}
+
+int usun_pamiec(int shmid) {
+
+    if(shmctl(shmid, IPC_RMID, nullptr) == -1) {
+        std::perror("Blad shmctl (USUWANIE PAMIECI WSPOLDZIELONEJ - IPC_RMID)");
+            
+        return -1;
     }
+
+    return 0;
 }
