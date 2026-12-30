@@ -1,4 +1,5 @@
 #include <cstdio>
+#include <cerrno>
 #include "semafor.hpp"
 
 int utworz_semafory(key_t klucz, int sem_ilosc) {
@@ -46,7 +47,12 @@ int opusc_semafor(int semid, int sem_numer) {
     op.sem_op = -1;
     op.sem_flg = 0;
 
-    if(semop(semid, &op, 1) == -1) {
+    while(semop(semid, &op, 1) == -1) {
+
+        if(errno == EINTR) {
+            continue;
+        }
+
         std::perror("Blad semop (OPUSZCZANIE SEMAFOROW)");
         
         return -1;
@@ -63,7 +69,12 @@ int podnies_semafor(int semid, int sem_numer) {
     op.sem_op = 1;
     op.sem_flg = 0;
 
-    if(semop(semid, &op, 1) == -1) {
+    while(semop(semid, &op, 1) == -1) {
+
+        if(errno == EINTR) {
+            continue;
+        }
+        
         std::perror("Blad semop (PODNOSZENIE SEMAFOROW)");
         
         return -1;
