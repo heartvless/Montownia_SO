@@ -38,7 +38,8 @@ int dolacz_kolejke(key_t klucz);
  * @param msqid typ: int | Identyfikator kolejki komunikatów
  * @param komunikat typ: const KomunikatT* | Wskaźnik na strukturę komunikatu do wysłania
  * @param rozmiar typ: size_t | Rozmiar danych komunikatu bez rozmiaru pola komunikat_typ (w bajtach)
- * @return status typ: int | Kod wyniku wysyłania (0 - sukces, -1 - błąd lub przerwanie sygnałem przy wywołaniu msgsnd() oraz gdy komunikat == nullptr z dodatkowo ustawionym errno = EINVAL)
+ * @note Wywołanie msgsnd() jest automatycznie ponawiane w przypadku przerwania sygnałem (errno == EINTR)
+ * @return status typ: int | Kod wyniku wysyłania (0 - sukces, -1 - błąd przy wywołaniu msgsnd() oraz gdy komunikat == nullptr z dodatkowo ustawionym errno = EINVAL)
  */
 int dodaj_do_kolejki(int msqid, const KomunikatT* komunikat, std::size_t rozmiar = (sizeof(KomunikatT)) - sizeof(long));
 
@@ -50,7 +51,8 @@ int dodaj_do_kolejki(int msqid, const KomunikatT* komunikat, std::size_t rozmiar
  * @param komunikat typ: KomunikatT* | Wskaźnik na strukturę, do której trafi odebrany komunikat
  * @param komunikat_typ typ: long | Oczekiwany typ komunikatu
  * @param rozmiar typ: size_t | Maksymalny rozmiar odbieranych danych bez rozmiaru pola komunikat_typ (w bajtach)
- * @return status typ: int | Kod wyniku odbierania (0 - sukces, -1 - błąd lub przerwanie sygnałem przy wywołaniu msgrcv() oraz gdy komunikat == nullptr z dodatkowo ustawionym errno = EINVAL)
+ * @note Wywołanie msgrcv() jest automatycznie ponawiane w przypadku przerwania sygnałem (errno == EINTR)
+ * @return status typ: int | Kod wyniku odbierania (0 - sukces, -1 - błąd przy wywołaniu msgrcv() oraz gdy komunikat == nullptr z dodatkowo ustawionym errno = EINVAL)
  */
 int pobierz_z_kolejki(int msqid, KomunikatT* komunikat, long komunikat_typ, std::size_t rozmiar = (sizeof(KomunikatT)) - sizeof(long));
 

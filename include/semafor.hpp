@@ -38,6 +38,7 @@ int ustaw_semafor(int semid, int sem_numer, int sem_wartosc);
  * @brief Wykonuje operację opuszczenia semafora (P), usypiając proces w razie potrzeby
  * @param semid typ: int | Identyfikator zestawu semaforów
  * @param sem_numer typ: int | Indeks semafora w zestawie (indeksowany od 0)
+ * @note Wywołanie semop() jest automatycznie ponawiane w przypadku przerwania sygnałem (errno == EINTR)
  * @return int | Kod wyniku opuszczenia semafora (0 - sukces, -1 - gdy semop() == -1)
  */
 int opusc_semafor(int semid, int sem_numer);
@@ -48,6 +49,7 @@ int opusc_semafor(int semid, int sem_numer);
  * @brief Wykonuje operację podniesienia semafora (V), zwalniając zasób
  * @param semid typ: int | Identyfikator zestawu semaforów
  * @param sem_numer typ: int | Indeks semafora w zestawie (indeksowany od 0)
+ * @note Wywołanie semop() jest automatycznie ponawiane w przypadku przerwania sygnałem (errno == EINTR)
  * @return int | Kod wyniku podniesienia semafora (0 - sukces, -1 - gdy semop() == -1)
  */
 int podnies_semafor(int semid, int sem_numer);

@@ -38,7 +38,12 @@ int dodaj_do_kolejki(int msqid, const KomunikatT* komunikat, std::size_t rozmiar
         return -1;
     }
 
-    if(msgsnd(msqid, komunikat, rozmiar, 0) == -1) {
+    while(msgsnd(msqid, komunikat, rozmiar, 0) == -1) {
+        
+        if(errno == EINTR) {
+            continue;
+        }
+
         std::perror("Blad msgsnd (DODANIE DO KOLEJKI)");
         
         return -1;
@@ -56,7 +61,12 @@ int pobierz_z_kolejki(int msqid, KomunikatT* komunikat, long komunikat_typ, std:
         return -1;
     }
 
-    if(msgrcv(msqid, komunikat, rozmiar, komunikat_typ, 0) == -1) {
+    while(msgrcv(msqid, komunikat, rozmiar, komunikat_typ, 0) == -1) {
+
+        if(errno == EINTR) {
+            continue;
+        }
+        
         std::perror("Blad msgrcv (POBRANIE Z KOLEJKI)");
         
         return -1;
